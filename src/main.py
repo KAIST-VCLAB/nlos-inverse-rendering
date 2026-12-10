@@ -178,7 +178,7 @@ if __name__ == '__main__':
 
     L_i_init = None
     volume_albedo_init = None
-    # start ######################################## just for inital L_i, albedo_estimate
+    # start ######################################## just for initial L_i, albedo_estimate
     initiator_for_sampler = HemisphereRaysampler(
         args = data_dict,
         n_rays_per_spot = n_rays_per_spot,

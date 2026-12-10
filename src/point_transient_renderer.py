@@ -83,12 +83,12 @@ class PointTransientRenderer(nn.Module):
 
         if self.params_albedo is not None:
             # volume_pos: [M, R, 3] ... (x, y, z)
-            # nomalize the coordinates of volume_pos
+            # normalize the coordinates of volume_pos
             surf_pos_lh = surf_pos.clone()
             vs = surf_pos_lh.shape
 
             # volume_pos: [M, R, T, 3] ... (x, y, z)
-            # nomalize the coordinates of volume_pos
+            # normalize the coordinates of volume_pos
             x_scale = (1.-(-1.))/self.virtual_aperture_size
             y_scale = (1.-(-1.))/self.virtual_aperture_size
             z_scale = (1.-(-1.))/(self.max_pos[2] - self.min_pos[2])
@@ -121,7 +121,7 @@ class PointTransientRenderer(nn.Module):
 
     def get_params_min_max(self):
         c_speed = 3e8
-        N = 5   # hyper parameters of sinal ratio of 0bin to 1bin : 10^N
+        N = 5   # hyper parameters of signal ratio of 0bin to 1bin : 10^N
         tau_jitter_exp_max = 200e-12 * c_speed  # jitter maximum w.r.t. 10^(-N) of 0 bin
         lamda_constant = N * np.log(10.)
         lamda_min = self.bin_len / tau_jitter_exp_max * lamda_constant
