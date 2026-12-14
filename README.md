@@ -20,7 +20,7 @@ Make sure you properly installed Docker CUDA support. The following command buil
 ```
 docker build -t nlos:v0 .
 ```
-Start the docker container. You may modify some options (e.g. --name for container name (2nd line), --gpu for gpu index (3rd line), additional -v option for mount volume (4th line)).
+Start the docker container. You may modify some options (e.g. --name for container name (2nd line), --gpus for GPU index (3rd line), additional -v option for mount volume (4th line)).
 ```
 docker run -ti \
 --name nlos \

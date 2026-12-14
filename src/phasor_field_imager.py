@@ -103,7 +103,7 @@ class PhasorFieldImager(nn.Module):
         volume_pos_lh = volume_pos.clone()
 
         # volume_pos: [M, R, T, 3] ... (x, y, z)
-        # nomalize the coordinates of volume_pos
+        # normalize the coordinates of volume_pos
         # Caution: aperture center should be (0,0)
         x_scale = (1.-(-1.))/self.virtual_aperture_size
         y_scale = (1.-(-1.))/self.virtual_aperture_size
@@ -208,7 +208,7 @@ class PhasorFieldImager(nn.Module):
         # % Calculate the spatial sampling density, unit meter
         delta = apt_in[0]/(M-1)
         
-        # % Calculate the ouptut size
+        # % Calculate the output size
         M_prime = self.col_round(maxSz/delta)
         
         # % symmetry square padding
@@ -225,7 +225,7 @@ class PhasorFieldImager(nn.Module):
         # % Update the symmetry aperture size
         M, _ = uin.shape
         
-        # % Virtual aperture extented padding on the boundary
+        # % Virtual aperture extended padding on the boundary
         # % difference round to nearest even number easy symmetry padding
         dM = 2 * np.ceil((M_prime - M)/2).astype(int)
         
@@ -321,7 +321,7 @@ class PhasorFieldImager(nn.Module):
             else:
                 coeff = 1.
 
-            # %  Convolution Kernel Equation including the firld drop off term
+            # %  Convolution Kernel Equation including the field drop off term
             h = torch.exp(
                     1j * coeff * 2 * torch.pi \
                     * ((z_hat**2) * torch.sqrt(1 + (g_m**2)/(z_hat**2) + (g_n**2)/(z_hat**2)) / (mul_square * M)) \
@@ -374,7 +374,7 @@ class PhasorFieldImager(nn.Module):
             u_total = tmp3D
 
         # u_tmp = torch.zeros_like(u_total).to(self.device)
-        # perallocated memeory for padding wavefront
+        # preallocated memory for padding wavefront
         u_tmp = torch.zeros((2 * self.col_round(self.col_round(v_apt_Sz/(sample_spacing))/2), \
                             2 * self.col_round(self.col_round(v_apt_Sz/(sample_spacing))/2), \
                             u_total.shape[2]), dtype=torch.complex64).to(self.device)        
